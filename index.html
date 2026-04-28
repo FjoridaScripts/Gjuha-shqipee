@@ -1,0 +1,1667 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<meta name="theme-color" content="#f7f5f2">
+<meta name="description" content="Gjuha Shqipe — Trashëgimia Gjuhësore e Shqipërisë. Dialektet, historia dhe kultura e gjuhës shqipe.">
+<title>Gjuha Shqipe — Trashëgimia Gjuhësore e Shqipërisë</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦅</text></svg>">
+<link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23f7f5f2'/><text y='.9em' font-size='80' x='10'>🦅</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f7f5f2;
+  --bg2: #eeeae4;
+  --bg3: #e5e0d8;
+  --surface: #ffffff;
+  --surface2: #f0ece6;
+  --border: rgba(60,50,40,0.10);
+  --border2: rgba(60,50,40,0.20);
+  --accent: #e05a3a;
+  --accent2: #b83420;
+  --accent3: #2bb5a0;
+  --red: #e05a3a;
+  --orange: #e8843a;
+  --teal: #2bb5a0;
+  --text: #1a1714;
+  --text2: #6b5f54;
+  --text3: #b0a49a;
+  --white: #ffffff;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; font-size: 16px; overflow-x: hidden; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Libre Baskerville', serif;
+  overflow-x: hidden;
+  line-height: 1.6;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* ─────────────── LOADER ─────────────── */
+#loader {
+  position: fixed; inset: 0;
+  background: var(--bg);
+  z-index: 9999;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 1.5rem;
+  transition: opacity 0.7s, visibility 0.7s;
+}
+#loader.gone { opacity: 0; visibility: hidden; pointer-events: none; }
+.loader-eagle {
+  font-size: 4rem;
+  animation: eaglePulse 1.4s ease-in-out infinite;
+}
+@keyframes eaglePulse {
+  0%,100%{transform:scale(1) rotate(-5deg);opacity:.5}
+  50%{transform:scale(1.2) rotate(5deg);opacity:1}
+}
+.loader-label {
+  font-family: 'Space Mono', monospace;
+  font-size: .65rem; letter-spacing: .4em;
+  text-transform: uppercase; color: var(--accent);
+  animation: blink 1s ease infinite;
+}
+@keyframes blink{0%,100%{opacity:.4}50%{opacity:1}}
+.loader-track {
+  width: 180px; height: 1px;
+  background: var(--border2); position: relative; overflow: hidden;
+}
+.loader-fill {
+  position: absolute; inset: 0 100% 0 0;
+  background: var(--accent);
+  animation: fillBar 1.8s cubic-bezier(.4,0,.2,1) forwards;
+}
+@keyframes fillBar{to{right:0}}
+
+/* ─────────────── NAV ─────────────── */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1rem 2rem;
+  background: rgba(247,245,242,.95);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-logo {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800; font-size: 1rem;
+  color: var(--accent2); letter-spacing: .08em;
+  display: flex; align-items: center; gap: .5rem;
+}
+.nav-logo span { color: var(--text2); font-weight: 400; }
+.nav-links {
+  display: flex; gap: 2rem; list-style: none;
+}
+.nav-links a {
+  font-family: 'Space Mono', monospace;
+  font-size: .65rem; letter-spacing: .15em;
+  text-transform: uppercase; color: var(--text2);
+  text-decoration: none;
+  transition: color .2s;
+  position: relative;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute; bottom: -3px; left: 0; right: 100%;
+  height: 1px; background: var(--accent);
+  transition: right .3s;
+}
+.nav-links a:hover { color: var(--accent2); }
+.nav-links a:hover::after { right: 0; }
+.nav-ham {
+  display: none; background: none; border: 1px solid var(--border2);
+  color: var(--text2); padding: .4rem .6rem; cursor: pointer;
+  font-size: 1.1rem; border-radius: 4px;
+}
+.mobile-menu {
+  display: none; flex-direction: column;
+  background: var(--bg2);
+  border-bottom: 1px solid var(--border);
+  padding: 1rem 2rem;
+  gap: .75rem;
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu a {
+  font-family: 'Space Mono', monospace;
+  font-size: .7rem; letter-spacing: .15em; text-transform: uppercase;
+  color: var(--text2); text-decoration: none;
+  padding: .5rem 0; border-bottom: 1px solid var(--border);
+}
+.mobile-menu a:hover { color: var(--accent); }
+
+/* ─────────────── HERO ─────────────── */
+.hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  position: relative; overflow: hidden;
+  padding: 4rem 2rem;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(224,90,58,.07) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 40% at 10% 80%, rgba(43,181,160,.06) 0%, transparent 60%),
+    var(--bg);
+}
+
+/* dot grid */
+.hero::before {
+  content:'';
+  position:absolute;inset:0;
+  background-image: radial-gradient(rgba(224,90,58,.15) 1px, transparent 1px);
+  background-size: 32px 32px;
+  opacity: .5;
+  pointer-events:none;
+}
+
+.hero-badge {
+  display: inline-flex; align-items: center; gap: .6rem;
+  background: rgba(224,90,58,.08); border: 1px solid rgba(224,90,58,.25);
+  padding: .35rem 1rem; border-radius: 999px;
+  font-family: 'Space Mono', monospace;
+  font-size: .6rem; letter-spacing: .25em; text-transform: uppercase;
+  color: var(--accent2); margin-bottom: 2.5rem;
+  opacity: 0; animation: riseIn .8s ease .3s forwards;
+}
+.hero-badge::before { content:'●'; font-size: .4rem; color: var(--accent3); }
+
+.hero-title {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: clamp(3.5rem, 11vw, 9rem);
+  line-height: .9; letter-spacing: -.03em;
+  text-align: center; color: var(--text);
+  opacity: 0; animation: riseIn .9s ease .55s forwards;
+}
+.hero-title .accent { color: var(--accent); }
+.hero-title .line2 {
+  display: block;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(26,23,20,.25);
+  font-size: clamp(2rem, 7vw, 6rem);
+  letter-spacing: .01em;
+  margin-top: .2em;
+}
+
+.hero-sub {
+  font-size: clamp(.95rem, 2vw, 1.15rem);
+  font-style: italic;
+  color: var(--text2);
+  max-width: 560px; text-align: center;
+  line-height: 1.8; margin-top: 2rem;
+  opacity: 0; animation: riseIn .9s ease .8s forwards;
+}
+
+.hero-actions {
+  display: flex; gap: 1rem; flex-wrap: wrap;
+  justify-content: center; margin-top: 2.5rem;
+  opacity: 0; animation: riseIn .9s ease 1s forwards;
+}
+
+.btn-primary {
+  display: inline-flex; align-items: center; gap: .5rem;
+  background: var(--accent); color: var(--bg);
+  padding: .85rem 2rem; border-radius: 6px;
+  font-family: 'Space Mono', monospace;
+  font-size: .68rem; letter-spacing: .15em; text-transform: uppercase;
+  text-decoration: none; font-weight: 700;
+  transition: opacity .2s, transform .2s;
+}
+.btn-primary:hover { opacity: .85; transform: translateY(-1px); }
+
+.btn-outline {
+  display: inline-flex; align-items: center; gap: .5rem;
+  background: transparent; color: var(--text);
+  padding: .85rem 2rem; border-radius: 6px;
+  border: 1px solid var(--border2);
+  font-family: 'Space Mono', monospace;
+  font-size: .68rem; letter-spacing: .15em; text-transform: uppercase;
+  text-decoration: none;
+  transition: border-color .2s, color .2s, transform .2s;
+}
+.btn-outline:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
+
+.hero-scroll {
+  position: absolute; bottom: 2rem; left: 50%;
+  transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: .4rem;
+  font-family: 'Space Mono', monospace;
+  font-size: .55rem; letter-spacing: .3em;
+  color: var(--text3); text-transform: uppercase;
+  animation: riseIn 1s ease 1.5s both;
+}
+.scroll-dot {
+  width: 4px; height: 32px;
+  border: 1px solid var(--text3); border-radius: 99px;
+  position: relative; overflow: hidden;
+}
+.scroll-dot::after {
+  content:'';
+  position:absolute; top:-100%; left:0; right:0;
+  height:50%; background: var(--accent2); border-radius: 99px;
+  animation: scrollDot 2s ease-in-out infinite;
+}
+@keyframes scrollDot{0%{top:-100%}100%{top:200%}}
+
+@keyframes riseIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+
+/* ─────────────── SECTION COMMONS ─────────────── */
+.section { padding: 5rem 2rem; }
+.section-alt { background: var(--bg2); }
+
+.container { max-width: 1140px; margin: 0 auto; }
+.container-sm { max-width: 760px; margin: 0 auto; }
+
+.section-tag {
+  display: inline-flex; align-items: center; gap: .6rem;
+  font-family: 'Space Mono', monospace;
+  font-size: .6rem; letter-spacing: .3em; text-transform: uppercase;
+  color: var(--accent); margin-bottom: .75rem;
+}
+.section-tag::before { content:''; width: 24px; height: 1px; background: var(--accent); }
+
+.section-heading {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800; font-size: clamp(2rem, 5vw, 3.5rem);
+  line-height: 1.05; color: var(--text);
+  margin-bottom: 1rem;
+}
+
+/* ─────────────── QUOTE TICKER ─────────────── */
+.quote-band {
+  background: var(--bg2);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 3.5rem 2rem;
+}
+.quote-inner { max-width: 860px; margin: 0 auto; }
+blockquote {
+  font-size: clamp(1.3rem, 3vw, 2.2rem);
+  font-style: italic; font-weight: 400;
+  color: var(--text); line-height: 1.55;
+  border-left: 3px solid var(--accent);
+  padding-left: 1.5rem;
+}
+blockquote cite {
+  display: block; margin-top: 1rem;
+  font-style: normal; font-size: .8rem;
+  font-family: 'Space Mono', monospace;
+  letter-spacing: .15em; text-transform: uppercase;
+  color: var(--accent2);
+}
+
+/* ─────────────── MARQUEE ─────────────── */
+.marquee-wrap {
+  background: var(--accent);
+  overflow: hidden; padding: .75rem 0;
+}
+.marquee-track {
+  display: flex; width: max-content;
+  animation: marqueeRoll 35s linear infinite;
+}
+.marquee-item {
+  font-family: 'Space Mono', monospace;
+  font-size: .68rem; letter-spacing: .2em; text-transform: uppercase;
+  color: var(--bg); padding: 0 2.5rem; white-space: nowrap;
+}
+.marquee-item::after { content: '✦'; margin-left: 2.5rem; opacity: .4; }
+@keyframes marqueeRoll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ─────────────── STATS ─────────────── */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1px; background: var(--border);
+  border: 1px solid var(--border);
+  margin-top: 3rem;
+}
+.stat-card {
+  background: var(--surface);
+  padding: 2.5rem 1.5rem; text-align: center;
+  transition: background .3s;
+  position: relative; overflow: hidden;
+}
+.stat-card::after {
+  content:'';
+  position:absolute;bottom:0;left:0;right:0;height:2px;
+  background:var(--accent);transform:scaleX(0);
+  transition:transform .35s;transform-origin:left;
+}
+.stat-card:hover { background: var(--surface2); }
+.stat-card:hover::after { transform: scaleX(1); }
+.stat-num {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800; font-size: 2.8rem;
+  color: var(--accent2); display: block; line-height: 1;
+}
+.stat-lbl {
+  font-size: .85rem; color: var(--text2);
+  font-style: italic; margin-top: .4rem; display: block;
+}
+
+/* ─────────────── MAP ─────────────── */
+.map-layout {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 3rem; align-items: start; margin-top: 3rem;
+}
+.map-frame {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  position: relative; overflow: hidden;
+  border-radius: 8px;
+}
+.albania-map { width: 100%; display: block; }
+.city-dot { cursor: pointer; }
+.city-dot circle { transition: all .2s; }
+.city-dot:hover circle { r: 10; }
+
+.map-tooltip {
+  position: absolute;
+  background: var(--bg); color: var(--accent2);
+  padding: .3rem .8rem;
+  font-family: 'Space Mono', monospace;
+  font-size: .65rem; letter-spacing: .1em;
+  border: 1px solid var(--border2);
+  pointer-events: none; display: none;
+  border-radius: 4px; z-index: 10;
+  white-space: nowrap;
+}
+
+.dialect-panel {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: 8px;
+  position: sticky; top: 80px;
+  overflow: hidden;
+}
+.panel-head {
+  background: var(--surface2);
+  border-bottom: 1px solid var(--border);
+  padding: 1rem 1.5rem;
+  display: flex; align-items: center; gap: .75rem;
+}
+.panel-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--text3);
+  transition: background .3s;
+}
+.panel-head span {
+  font-family: 'Space Mono', monospace;
+  font-size: .6rem; letter-spacing: .25em;
+  text-transform: uppercase; color: var(--text2);
+}
+.panel-body { padding: 2rem; }
+.dialect-placeholder {
+  text-align: center; color: var(--text3);
+  padding: 3rem 1rem;
+  font-style: italic;
+}
+.dial-city {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800; font-size: 2.2rem;
+  color: var(--text); margin-bottom: .25rem;
+}
+.dial-type {
+  font-family: 'Space Mono', monospace;
+  font-size: .58rem; letter-spacing: .2em;
+  text-transform: uppercase; color: var(--text2);
+  margin-bottom: 1.5rem; padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border);
+}
+.dial-info p {
+  font-size: .95rem; line-height: 1.8;
+  color: var(--text2); margin-bottom: 1rem;
+}
+.dial-facts { list-style: none; margin: 1rem 0; }
+.dial-facts li {
+  font-family: 'Space Mono', monospace;
+  font-size: .62rem; color: var(--text2);
+  padding: .35rem 0;
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; gap: .6rem;
+}
+.dial-facts li::before { content: '›'; color: var(--accent); font-size: 1rem; }
+.dial-words { margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border); }
+.dw-title {
+  font-family: 'Space Mono', monospace;
+  font-size: .58rem; letter-spacing: .2em;
+  text-transform: uppercase; color: var(--accent);
+  margin-bottom: 1rem;
+}
+.word-row {
+  display: flex; align-items: baseline; gap: .75rem;
+  padding: .4rem 0; border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+.wd-d { font-style: italic; color: var(--text); font-size: 1.05rem; min-width: 120px; }
+.wd-arr { color: var(--text3); }
+.wd-s { font-size: .85rem; color: var(--text2); }
+
+/* ─────────────── DIALECTS ─────────────── */
+.dialects-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 2px; background: var(--border);
+  border: 1px solid var(--border); margin-top: 3rem;
+}
+.dialect-card {
+  background: var(--surface);
+  padding: 3rem; position: relative; overflow: hidden;
+  transition: background .35s;
+}
+.dialect-card:hover { background: var(--surface2); }
+.dc-tag {
+  font-family: 'Space Mono', monospace;
+  font-size: .58rem; letter-spacing: .2em;
+  text-transform: uppercase;
+  padding: .25rem .85rem;
+  border-radius: 3px;
+  display: inline-block; margin-bottom: 1.25rem;
+}
+.dc-geg { background: rgba(224,90,58,.1); color: var(--accent); border: 1px solid rgba(224,90,58,.25); }
+.dc-tosk { background: rgba(192,57,43,.1); color: #a02020; border: 1px solid rgba(192,57,43,.25); }
+.dialect-card h3 {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800; font-size: 2.8rem;
+  color: var(--text); margin-bottom: 1.25rem; line-height: 1;
+}
+.dialect-card p { font-size: 1rem; line-height: 1.75; color: var(--text2); }
+.dialect-card strong { color: var(--accent2); font-style: italic; }
+.dc-bg {
+  position: absolute; right: -1rem; bottom: -2rem;
+  font-family: 'Syne', sans-serif; font-weight: 800;
+  font-size: 11rem; color: rgba(224,90,58,.03);
+  line-height: 1; pointer-events: none;
+}
+
+/* ─────────────── COMPARISON TABLE ─────────────── */
+.table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 6px; margin-top: 2.5rem; }
+table { width: 100%; border-collapse: collapse; }
+thead tr { background: var(--surface2); }
+th {
+  padding: 1rem 1.25rem; text-align: left;
+  font-family: 'Space Mono', monospace;
+  font-size: .58rem; letter-spacing: .2em;
+  text-transform: uppercase; color: var(--accent);
+  font-weight: 400; border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+td {
+  padding: .85rem 1.25rem;
+  border-bottom: 1px solid var(--border);
+  font-size: .97rem;
+}
+tbody tr:hover td { background: rgba(224,90,58,.04); }
+.td-std { font-weight: 700; color: var(--text); }
+.td-geg { color: var(--accent2); font-style: italic; }
+.td-tosk { color: #a02020; font-style: italic; }
+.td-note { color: var(--text2); font-size: .85rem; font-style: italic; }
+
+/* ─────────────── FEATURES ─────────────── */
+.features-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 2px; background: var(--border);
+  border: 1px solid var(--border); margin-top: 3rem;
+}
+.feat {
+  background: var(--surface);
+  padding: 2.5rem 2rem; position: relative;
+  overflow: hidden; transition: background .3s;
+}
+.feat:hover { background: var(--surface2); }
+.feat-icon { font-size: 1.8rem; display: block; margin-bottom: 1.25rem; }
+.feat h3 {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700; font-size: 1.2rem;
+  color: var(--text); margin-bottom: .75rem;
+}
+.feat p { font-size: .9rem; line-height: 1.75; color: var(--text2); }
+.feat-num {
+  position: absolute; top: 1rem; right: 1.25rem;
+  font-family: 'Syne', sans-serif; font-weight: 800;
+  font-size: 4rem; color: rgba(224,90,58,.05); line-height: 1;
+}
+
+/* ─────────────── HISTORY TIMELINE ─────────────── */
+.timeline { margin-top: 3rem; position: relative; }
+.timeline::before {
+  content:''; position:absolute;
+  top:0;bottom:0;left:24px;
+  width:1px; background:var(--border);
+}
+.tl-item {
+  display: flex; gap: 1.5rem;
+  margin-bottom: 2.5rem; position: relative;
+}
+.tl-dot {
+  width: 49px; flex-shrink: 0;
+  display: flex; justify-content: center; padding-top: .2rem;
+}
+.tl-dot-inner {
+  width: 9px; height: 9px; border-radius: 50%;
+  background: var(--accent); border: 2px solid var(--bg);
+  flex-shrink: 0;
+  box-shadow: 0 0 0 3px rgba(224,90,58,.2);
+}
+.tl-year {
+  font-family: 'Space Mono', monospace;
+  font-size: .62rem; letter-spacing: .15em;
+  color: var(--accent); margin-bottom: .3rem;
+}
+.tl-title {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700; font-size: 1.1rem;
+  color: var(--text); margin-bottom: .4rem;
+}
+.tl-body { font-size: .9rem; color: var(--text2); line-height: 1.7; }
+
+/* ─────────────── QUIZ ─────────────── */
+.quiz-wrap { max-width: 680px; margin: 3rem auto 0; }
+.quiz-bar { height: 2px; background: var(--border); margin-bottom: 2.5rem; position: relative; border-radius: 1px; }
+.quiz-bar-fill {
+  position: absolute; inset: 0 100% 0 0;
+  background: var(--accent); border-radius: 1px;
+  transition: right .5s cubic-bezier(.4,0,.2,1);
+}
+.quiz-meta {
+  font-family: 'Space Mono', monospace;
+  font-size: .6rem; letter-spacing: .2em;
+  color: var(--text2); text-transform: uppercase;
+  display: flex; justify-content: space-between;
+  margin-bottom: 1.25rem;
+}
+.quiz-q-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px; padding: 2rem;
+  min-height: 100px; margin-bottom: 1.5rem;
+}
+.quiz-q-text { font-size: 1.25rem; font-style: italic; color: var(--text); line-height: 1.5; }
+.quiz-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: var(--border); border: 1px solid var(--border); border-radius: 4px; overflow: hidden; }
+.q-opt {
+  background: var(--surface); border: none;
+  color: var(--text); padding: 1rem 1.25rem;
+  font-family: 'Libre Baskerville', serif;
+  font-size: .97rem; text-align: left; cursor: pointer;
+  display: flex; align-items: center; gap: .8rem;
+  transition: background .2s;
+}
+.q-opt .opt-ltr {
+  font-family: 'Space Mono', monospace;
+  font-size: .6rem; color: var(--text3); flex-shrink: 0;
+}
+.q-opt:hover:not(:disabled) { background: var(--surface2); color: var(--accent2); }
+.q-opt.correct { background: rgba(34,160,80,.12); color: #1a7a3c; border-left: 3px solid #1a7a3c; }
+.q-opt.correct .opt-ltr { color: #1a7a3c; }
+.q-opt.wrong { background: rgba(224,90,58,.12); color: #b83420; border-left: 3px solid #b83420; }
+.q-opt.wrong .opt-ltr { color: #b83420; }
+.q-opt:disabled { cursor: not-allowed; }
+
+.quiz-fb {
+  background: var(--surface2);
+  border-left: 2px solid var(--accent);
+  padding: 1rem 1.25rem;
+  font-style: italic; color: var(--text2); font-size: .97rem;
+  border-radius: 0 4px 4px 0;
+  margin-top: 1.5rem; display: none;
+  animation: riseIn .35s ease;
+}
+.quiz-footer { display: flex; justify-content: flex-end; margin-top: 1.5rem; }
+.btn-next {
+  font-family: 'Space Mono', monospace;
+  font-size: .65rem; letter-spacing: .15em; text-transform: uppercase;
+  padding: .8rem 1.75rem; background: var(--accent); color: var(--bg);
+  border: none; border-radius: 4px; cursor: pointer;
+  font-weight: 700; transition: opacity .2s;
+  display: none;
+}
+.btn-next:hover { opacity: .85; }
+.btn-next.show { display: block; }
+.quiz-result {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 8px; padding: 4rem 2rem; text-align: center;
+  display: none;
+}
+.res-score {
+  font-family: 'Syne', sans-serif; font-weight: 800;
+  font-size: 6rem; color: var(--accent2); line-height: 1;
+}
+.res-msg { font-style: italic; color: var(--text2); margin-top: .75rem; font-size: 1.1rem; }
+.res-stars { font-size: 1.4rem; letter-spacing: .25rem; margin: 1rem 0 2rem; }
+
+/* ─────────────── PLEDGE ─────────────── */
+.pledge-section {
+  text-align: center; padding: 6rem 2rem;
+  background: var(--bg2); border-top: 1px solid var(--border);
+}
+.pledge-row {
+  display: flex; max-width: 500px; margin: 2.5rem auto 0;
+  border: 1px solid var(--border); border-radius: 6px; overflow: hidden;
+}
+.pledge-inp {
+  flex: 1; background: transparent; border: none;
+  padding: 1rem 1.25rem; color: var(--text);
+  font-family: 'Libre Baskerville', serif; font-size: 1rem; outline: none;
+}
+.pledge-inp::placeholder { color: var(--text3); }
+.pledge-inp:focus { background: rgba(224,90,58,.04); }
+.pledge-sbm {
+  padding: 1rem 1.5rem; background: var(--accent); border: none;
+  border-left: 1px solid var(--border2); color: var(--bg);
+  font-family: 'Space Mono', monospace; font-size: .62rem;
+  letter-spacing: .15em; text-transform: uppercase;
+  cursor: pointer; font-weight: 700; transition: opacity .2s;
+}
+.pledge-sbm:hover { opacity: .85; }
+.pledge-count {
+  font-family: 'Space Mono', monospace;
+  font-size: .62rem; letter-spacing: .2em;
+  color: var(--text2); text-transform: uppercase; margin-top: 1.5rem;
+}
+.pledge-count strong { font-family: 'Syne', sans-serif; font-size: 1.2rem; color: var(--accent2); font-weight: 800; margin-right: .2rem; }
+.pledge-tags {
+  max-width: 580px; margin: 1.5rem auto 0;
+  display: flex; flex-wrap: wrap; gap: .4rem; justify-content: center;
+}
+.pledge-tag {
+  background: var(--surface2); border: 1px solid var(--border);
+  color: var(--text2); padding: .25rem .85rem;
+  border-radius: 99px; font-style: italic; font-size: .88rem;
+  animation: tagBounce .4s cubic-bezier(.34,1.56,.64,1) both;
+}
+@keyframes tagBounce{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+.pledge-new { border-color: rgba(224,90,58,.3); color: var(--accent2); background: rgba(224,90,58,.07); }
+
+/* ─────────────── FOOTER ─────────────── */
+footer {
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+  padding: 3.5rem 2rem; text-align: center;
+}
+.footer-logo {
+  font-family: 'Syne', sans-serif; font-weight: 800;
+  font-size: 1.1rem; color: var(--accent2); letter-spacing: .05em;
+  margin-bottom: .5rem;
+}
+.footer-sub {
+  font-family: 'Space Mono', monospace;
+  font-size: .55rem; letter-spacing: .2em;
+  text-transform: uppercase; color: var(--text3);
+}
+.footer-links {
+  display: flex; gap: 2rem; justify-content: center;
+  list-style: none; margin-top: 2rem;
+}
+.footer-links a {
+  font-family: 'Space Mono', monospace;
+  font-size: .6rem; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--text2); text-decoration: none;
+  transition: color .2s;
+}
+.footer-links a:hover { color: var(--accent); }
+
+/* ─────────────── SCROLL REVEAL ─────────────── */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s, transform .7s; }
+.reveal.in { opacity: 1; transform: none; }
+.reveal-d1 { transition-delay: .1s; }
+.reveal-d2 { transition-delay: .2s; }
+.reveal-d3 { transition-delay: .3s; }
+
+/* ─────────────── RESPONSIVE ─────────────── */
+
+/* Tablet */
+@media (max-width: 900px) {
+  .nav-links { display: none; }
+  .nav-ham { display: block; }
+
+  .map-layout { grid-template-columns: 1fr; gap: 1.5rem; }
+  .dialect-panel { position: static; }
+
+  .dialects-grid { grid-template-columns: 1fr; }
+  .features-grid { grid-template-columns: 1fr 1fr; }
+  .stats-grid { grid-template-columns: repeat(3, 1fr); }
+  .quiz-opts { grid-template-columns: 1fr; }
+
+  .section { padding: 3.5rem 1.5rem; }
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+  /* Nav */
+  nav { padding: .75rem 1rem; }
+  .nav-logo { font-size: .9rem; }
+
+  /* Hero */
+  .hero { padding: 5rem 1.25rem 3rem; min-height: 100svh; }
+  .hero-title { font-size: clamp(2.8rem, 14vw, 4rem); line-height: .95; }
+  .hero-badge { font-size: .55rem; padding: .3rem .75rem; }
+  .hero-sub { font-size: .95rem; margin-top: 1.25rem; }
+  .hero-actions { flex-direction: column; align-items: stretch; gap: .75rem; margin-top: 2rem; }
+  .btn-primary, .btn-outline { text-align: center; justify-content: center; padding: 1rem 1.5rem; font-size: .7rem; }
+
+  /* Sections */
+  .section { padding: 3rem 1rem; }
+  .section-heading { font-size: clamp(1.6rem, 7vw, 2.2rem); }
+
+  /* Stats */
+  .stats-grid { grid-template-columns: 1fr 1fr; gap: 1px; margin-top: 2rem; }
+  .stat-card { padding: 1.75rem 1rem; }
+  .stat-num { font-size: 2.2rem; }
+  .stat-lbl { font-size: .78rem; }
+
+  /* Timeline */
+  .timeline::before { left: 16px; }
+  .tl-dot { width: 33px; }
+  .tl-dot-inner { width: 8px; height: 8px; }
+  .tl-title { font-size: 1rem; }
+  .tl-body { font-size: .88rem; }
+  .tl-item { gap: 1rem; margin-bottom: 2rem; }
+
+  /* Map */
+  .map-layout { grid-template-columns: 1fr; gap: 1.5rem; }
+  .map-frame { border-radius: 6px; }
+  .albania-map { max-height: 420px; object-fit: contain; }
+  .dialect-panel { position: static; border-radius: 6px; }
+  .panel-body { padding: 1.25rem; }
+  .dial-city { font-size: 1.75rem; }
+  .word-row { flex-direction: column; gap: .2rem; }
+  .wd-d { min-width: unset; }
+
+  /* Dialects */
+  .dialects-grid { grid-template-columns: 1fr; gap: 1px; }
+  .dialect-card { padding: 2rem 1.25rem; }
+  .dialect-card h3 { font-size: 2.2rem; }
+  .dc-bg { font-size: 7rem; }
+
+  /* Table */
+  .table-wrap { font-size: .82rem; border-radius: 4px; }
+  th { font-size: .52rem; padding: .6rem .75rem; }
+  td { padding: .6rem .75rem; font-size: .88rem; }
+
+  /* Features */
+  .features-grid { grid-template-columns: 1fr; gap: 1px; }
+  .feat { padding: 2rem 1.25rem; }
+
+  /* Quiz */
+  .quiz-wrap { margin-top: 2rem; }
+  .quiz-q-box { padding: 1.25rem; }
+  .quiz-q-text { font-size: 1.05rem; }
+  .q-opt { padding: .9rem 1rem; font-size: .9rem; }
+  .quiz-result { padding: 2.5rem 1.25rem; }
+  .res-score { font-size: 4.5rem; }
+
+  /* Pledge */
+  .pledge-section { padding: 3.5rem 1rem; }
+  .pledge-row { flex-direction: column; border-radius: 8px; }
+  .pledge-inp { border-bottom: 1px solid var(--border); border-left: none; padding: .9rem 1rem; font-size: .95rem; }
+  .pledge-sbm { border-left: none; border-top: 1px solid var(--border2); padding: .9rem 1rem; font-size: .65rem; width: 100%; }
+
+  /* Footer */
+  footer { padding: 2.5rem 1rem; }
+  .footer-links { flex-wrap: wrap; gap: 1rem; justify-content: center; }
+
+  /* Mobile menu */
+  .mobile-menu { padding: .75rem 1rem; }
+  .mobile-menu a { font-size: .72rem; padding: .65rem 0; }
+}
+
+/* Very small phones */
+@media (max-width: 380px) {
+  .hero-title { font-size: 2.4rem; }
+  .stats-grid { grid-template-columns: 1fr 1fr; }
+  .stat-num { font-size: 1.9rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-eagle">🦅</div>
+  <div class="loader-label">Duke ngarkuar...</div>
+  <div class="loader-track"><div class="loader-fill"></div></div>
+</div>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <div class="nav-logo">🦅 <span>Gjuha</span>Shqipe</div>
+  <ul class="nav-links">
+    <li><a href="#histori">Historia</a></li>
+    <li><a href="#harta">Harta</a></li>
+    <li><a href="#dialektet">Dialektet</a></li>
+    <li><a href="#quiz">Quiz</a></li>
+    <li><a href="#betohu">Betohu</a></li>
+  </ul>
+  <button class="nav-ham" onclick="document.getElementById('mobileMenu').classList.toggle('open')">☰</button>
+</nav>
+<div id="mobileMenu" class="mobile-menu">
+  <a href="#histori" onclick="document.getElementById('mobileMenu').classList.remove('open')">Historia</a>
+  <a href="#harta" onclick="document.getElementById('mobileMenu').classList.remove('open')">Harta</a>
+  <a href="#dialektet" onclick="document.getElementById('mobileMenu').classList.remove('open')">Dialektet</a>
+  <a href="#quiz" onclick="document.getElementById('mobileMenu').classList.remove('open')">Quiz</a>
+  <a href="#betohu" onclick="document.getElementById('mobileMenu').classList.remove('open')">Betohu</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">Trashëgimia Gjuhësore e Shqipërisë</div>
+  <h1 class="hero-title">
+    <span class="accent">GJUHA</span>
+    <span class="line2">SHQIPE</span>
+  </h1>
+  <p class="hero-sub">Një nga gjuhët më të lashta të Evropës, me mbi 5 000 vjet histori dhe 7,5 milion folës në të gjithë botën.</p>
+  <div class="hero-actions">
+    <a href="#dialektet" class="btn-primary">Zbulo Dialektet →</a>
+    <a href="#quiz" class="btn-outline">Provo Njohuritë</a>
+  </div>
+  <div class="hero-scroll"><div class="scroll-dot"></div>Scroll</div>
+</section>
+
+<!-- QUOTE BAND -->
+<div class="quote-band">
+  <div class="quote-inner reveal">
+    <blockquote>
+      "Gjuha është atdheu i dytë i njeriut — ajo mban kujtesën, kulturën dhe shpirtin e një populli."
+      <cite>— Proverbë Shqiptare</cite>
+    </blockquote>
+  </div>
+</div>
+
+<!-- STATS -->
+<section class="section">
+  <div class="container">
+    <div class="section-tag reveal">Shqipja në Shifra</div>
+    <h2 class="section-heading reveal">Gjuha jonë,<br>identiteti ynë</h2>
+    <div class="stats-grid reveal">
+      <div class="stat-card">
+        <span class="stat-num" data-to="7.5" data-sfx="M+">0</span>
+        <span class="stat-lbl">Folës në botë</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num" data-to="5000" data-sfx="">0</span>
+        <span class="stat-lbl">Vjet histori (vlerësim)</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num" data-to="2" data-sfx="">0</span>
+        <span class="stat-lbl">Dialekte kryesore</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num" data-to="36" data-sfx="">0</span>
+        <span class="stat-lbl">Shkronja në alfabet</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num" data-to="6" data-sfx="+">0</span>
+        <span class="stat-lbl">Shtete ku flitet zyrtarisht</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">Gjuha Shqipe</span>
+    <span class="marquee-item">5 000 Vjet Histori</span>
+    <span class="marquee-item">Gegërisht & Toskërisht</span>
+    <span class="marquee-item">Kongresi i Manastirit 1908</span>
+    <span class="marquee-item">36 Shkronja</span>
+    <span class="marquee-item">Ismail Kadare</span>
+    <span class="marquee-item">Naim Frashëri</span>
+    <span class="marquee-item">Eposi i Kreshnikëve</span>
+    <span class="marquee-item">Gjuha Shqipe</span>
+    <span class="marquee-item">5 000 Vjet Histori</span>
+    <span class="marquee-item">Gegërisht & Toskërisht</span>
+    <span class="marquee-item">Kongresi i Manastirit 1908</span>
+    <span class="marquee-item">36 Shkronja</span>
+    <span class="marquee-item">Ismail Kadare</span>
+    <span class="marquee-item">Naim Frashëri</span>
+    <span class="marquee-item">Eposi i Kreshnikëve</span>
+  </div>
+</div>
+
+<!-- HISTORY -->
+<section class="section section-alt" id="histori">
+  <div class="container">
+    <div class="section-tag reveal">Kronologji</div>
+    <h2 class="section-heading reveal">Historia e Gjuhës</h2>
+    <p class="reveal" style="color:var(--text2);font-style:italic;max-width:580px;margin-bottom:0">Shqipja ka rrugëtim mijëravjeçar — nga burimet ilire e pellazge deri te kodifikimi modern.</p>
+
+    <div class="timeline">
+
+      <div class="tl-item reveal">
+        <div class="tl-dot"><div class="tl-dot-inner"></div></div>
+        <div>
+          <div class="tl-year">Shek. II p.e.s. — Shek. IV e.s.</div>
+          <div class="tl-title">Burimet Ilire dhe Trakia</div>
+          <div class="tl-body">Shumica e gjuhëtarëve e konsiderojnë shqipen pasardhëse të gjuhës ilire ose trake — gjuhë indo-evropiane të lashta. Ndikime greke dhe latine i dhanë shqipes fjalor dhe strukturë gjatë epokës antike.</div>
+        </div>
+      </div>
+
+      <div class="tl-item reveal reveal-d1">
+        <div class="tl-dot"><div class="tl-dot-inner"></div></div>
+        <div>
+          <div class="tl-year">1462</div>
+          <div class="tl-title">Dokumenti i Parë i Shkruar</div>
+          <div class="tl-body">Formula e pagëzimit (Formulë e pagëzimit), shkruar nga Pal Engjëlli, Kryepeshkop i Durrësit, është rekordi i parë i njohur i gjuhës shqipe të shkruar — datë 1462.</div>
+        </div>
+      </div>
+
+      <div class="tl-item reveal reveal-d2">
+        <div class="tl-dot"><div class="tl-dot-inner"></div></div>
+        <div>
+          <div class="tl-year">1555</div>
+          <div class="tl-title">Meshari i Gjon Buzukut</div>
+          <div class="tl-body">Gjon Buzuku botoi <em>Meshari</em> — libri i parë i njohur i plotë në gjuhën shqipe, me tekste liturgjike katolike të shkruara në gegërishte. Ky vepër mbetet monument i letërsisë shqipe.</div>
+        </div>
+      </div>
+
+      <div class="tl-item reveal">
+        <div class="tl-dot"><div class="tl-dot-inner"></div></div>
+        <div>
+          <div class="tl-year">1878 — 1912</div>
+          <div class="tl-title">Rilindja Kombëtare</div>
+          <div class="tl-body">Rilindja Kombëtare Shqiptare solli një lëvizje të madhe letrare dhe politike. Naim Frashëri shkroi poezi madhështore në shqip, ndërsa Sami Frashëri punoi për standardizimin e gjuhës.</div>
+        </div>
+      </div>
+
+      <div class="tl-item reveal reveal-d1">
+        <div class="tl-dot"><div class="tl-dot-inner"></div></div>
+        <div>
+          <div class="tl-year">1908</div>
+          <div class="tl-title">Kongresi i Manastirit</div>
+          <div class="tl-body">Kongresi i Manastirit (Bitola, Maqedonia e Veriut e sotme) miratoi alfabetin latin të gjuhës shqipe me 36 shkronja, duke zëvendësuar alfabete të ndryshme që ishin përdorur më parë (arabe, greke, latine).</div>
+        </div>
+      </div>
+
+      <div class="tl-item reveal reveal-d2">
+        <div class="tl-dot"><div class="tl-dot-inner"></div></div>
+        <div>
+          <div class="tl-year">1972</div>
+          <div class="tl-title">Kongresi i Drejtshkrimit</div>
+          <div class="tl-body">Kongresi i Drejtshkrimit të Gjuhës Shqipe u mbajt në Tiranë dhe kodifikoi shqipen standarde letrare, duke u bazuar kryesisht në toskërishten jugore me elementë të gegërishtes. Kjo standard përdoret sot në Shqipëri dhe Kosovë.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- MAP -->
+<section class="section" id="harta">
+  <div class="container">
+    <div class="section-tag reveal">Dialektologji</div>
+    <h2 class="section-heading reveal">Harta e Dialekteve</h2>
+    <p class="reveal" style="color:var(--text2);font-style:italic;max-width:560px">Kliko mbi çdo qytet për të zbuluar dialektin vendor dhe veçoritë gjuhësore lokale.</p>
+
+    <div class="map-layout">
+      <div class="map-frame" id="mapContainer">
+        <div class="map-tooltip" id="mapTip"></div>
+        <svg class="albania-map" viewBox="0 0 400 600" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="lg" cx="50%" cy="50%" r="60%">
+              <stop offset="0%" stop-color="#e8e3dc"/>
+              <stop offset="100%" stop-color="#d8d2c8"/>
+            </radialGradient>
+            <filter id="glow">
+              <feGaussianBlur stdDeviation="3" result="blur"/>
+              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+
+          <!-- Albania outline -->
+          <path d="M165 50 L195 45 L225 55 L250 70 L265 90 L270 115 L268 140 L260 165 L275 185 L285 210 L282 235 L270 255 L255 275 L250 300 L245 325 L235 345 L225 370 L215 400 L205 425 L195 450 L185 470 L170 485 L155 490 L140 480 L130 460 L125 435 L120 410 L115 385 L110 360 L108 335 L112 310 L118 285 L122 260 L118 235 L115 210 L118 185 L125 160 L130 135 L128 110 L135 88 L148 68 Z"
+            fill="url(#lg)" stroke="rgba(224,90,58,0.25)" stroke-width="1.5"/>
+
+          <!-- Grid -->
+          <line x1="110" y1="150" x2="290" y2="150" stroke="rgba(60,50,40,0.04)" stroke-width="1"/>
+          <line x1="110" y1="250" x2="290" y2="250" stroke="rgba(60,50,40,0.04)" stroke-width="1"/>
+          <line x1="110" y1="350" x2="290" y2="350" stroke="rgba(60,50,40,0.04)" stroke-width="1"/>
+          <line x1="110" y1="450" x2="290" y2="450" stroke="rgba(60,50,40,0.04)" stroke-width="1"/>
+          <line x1="150" y1="50" x2="150" y2="500" stroke="rgba(60,50,40,0.04)" stroke-width="1"/>
+          <line x1="200" y1="50" x2="200" y2="500" stroke="rgba(60,50,40,0.04)" stroke-width="1"/>
+          <line x1="250" y1="50" x2="250" y2="500" stroke="rgba(60,50,40,0.04)" stroke-width="1"/>
+
+          <!-- Shkumbin river -->
+          <path d="M118 245 Q150 240 180 245 Q210 250 240 255" fill="none" stroke="rgba(57,211,195,0.55)" stroke-width="2.5"/>
+          <text x="118" y="234" font-family="monospace" font-size="7.5" fill="rgba(57,211,195,0.7)" letter-spacing="1">LUMI SHKUMBIN</text>
+          <text x="118" y="245" font-family="monospace" font-size="6.5" fill="rgba(57,211,195,0.45)">kufiri dialektal</text>
+
+          <!-- Zone labels -->
+          <text x="167" y="155" font-family="sans-serif" font-size="13" font-weight="700" fill="rgba(224,90,58,0.2)" text-anchor="middle" letter-spacing="3">GEGËRISHT</text>
+          <text x="177" y="385" font-family="sans-serif" font-size="13" font-weight="700" fill="rgba(192,57,43,0.25)" text-anchor="middle" letter-spacing="3">TOSKËRISHT</text>
+
+          <!-- GEG CITIES -->
+          <g class="city-dot" data-city="shkoder" onclick="showCity('shkoder')" onmouseenter="tipShow(event,'Shkodër')" onmouseleave="tipHide()">
+            <circle cx="148" cy="88" r="7" fill="#e05a3a" stroke="rgba(224,90,58,0.7)" stroke-width="1.5"/>
+            <text x="160" y="92" font-size="9.5" fill="rgba(26,23,20,0.85)" font-family="monospace">Shkodër</text>
+          </g>
+          <g class="city-dot" data-city="tirane" onclick="showCity('tirane')" onmouseenter="tipShow(event,'Tiranë ★')" onmouseleave="tipHide()">
+            <circle cx="162" cy="213" r="10" fill="#e05a3a" stroke="rgba(224,90,58,1)" stroke-width="2"/>
+            <text x="175" y="218" font-size="10.5" fill="rgba(26,23,20,0.95)" font-family="monospace" font-weight="700">Tiranë ★</text>
+          </g>
+          <g class="city-dot" data-city="durres" onclick="showCity('durres')" onmouseenter="tipShow(event,'Durrës')" onmouseleave="tipHide()">
+            <circle cx="130" cy="228" r="6" fill="#e05a3a" stroke="rgba(224,90,58,0.6)" stroke-width="1.5"/>
+            <text x="82" y="232" font-size="9" fill="rgba(26,23,20,0.75)" font-family="monospace">Durrës</text>
+          </g>
+          <g class="city-dot" data-city="kukes" onclick="showCity('kukes')" onmouseenter="tipShow(event,'Kukës')" onmouseleave="tipHide()">
+            <circle cx="215" cy="68" r="6" fill="#e05a3a" stroke="rgba(224,90,58,0.6)" stroke-width="1.5"/>
+            <text x="222" y="72" font-size="9" fill="rgba(26,23,20,0.75)" font-family="monospace">Kukës</text>
+          </g>
+          <g class="city-dot" data-city="lezhe" onclick="showCity('lezhe')" onmouseenter="tipShow(event,'Lezhë')" onmouseleave="tipHide()">
+            <circle cx="145" cy="148" r="6" fill="#e05a3a" stroke="rgba(224,90,58,0.6)" stroke-width="1.5"/>
+            <text x="153" y="152" font-size="9" fill="rgba(26,23,20,0.75)" font-family="monospace">Lezhë</text>
+          </g>
+
+          <!-- TOSK CITIES -->
+          <g class="city-dot" data-city="gjirokaster" onclick="showCity('gjirokaster')" onmouseenter="tipShow(event,'Gjirokastër')" onmouseleave="tipHide()">
+            <circle cx="188" cy="452" r="6" fill="#c0392b" stroke="rgba(192,57,43,0.7)" stroke-width="1.5"/>
+            <text x="196" y="456" font-size="9" fill="rgba(26,23,20,0.75)" font-family="monospace">Gjirokastër</text>
+          </g>
+          <g class="city-dot" data-city="vlore" onclick="showCity('vlore')" onmouseenter="tipShow(event,'Vlorë')" onmouseleave="tipHide()">
+            <circle cx="130" cy="400" r="6" fill="#c0392b" stroke="rgba(192,57,43,0.7)" stroke-width="1.5"/>
+            <text x="84" y="404" font-size="9" fill="rgba(26,23,20,0.75)" font-family="monospace">Vlorë</text>
+          </g>
+          <g class="city-dot" data-city="korce" onclick="showCity('korce')" onmouseenter="tipShow(event,'Korçë')" onmouseleave="tipHide()">
+            <circle cx="245" cy="378" r="6" fill="#c0392b" stroke="rgba(192,57,43,0.7)" stroke-width="1.5"/>
+            <text x="252" y="382" font-size="9" fill="rgba(26,23,20,0.75)" font-family="monospace">Korçë</text>
+          </g>
+          <g class="city-dot" data-city="berat" onclick="showCity('berat')" onmouseenter="tipShow(event,'Berat')" onmouseleave="tipHide()">
+            <circle cx="188" cy="320" r="6" fill="#c0392b" stroke="rgba(192,57,43,0.7)" stroke-width="1.5"/>
+            <text x="196" y="324" font-size="9" fill="rgba(26,23,20,0.75)" font-family="monospace">Berat</text>
+          </g>
+          <g class="city-dot" data-city="elbasan" onclick="showCity('elbasan')" onmouseenter="tipShow(event,'Elbasan')" onmouseleave="tipHide()">
+            <circle cx="210" cy="270" r="6" fill="#c0392b" stroke="rgba(192,57,43,0.7)" stroke-width="1.5"/>
+            <text x="218" y="274" font-size="9" fill="rgba(26,23,20,0.75)" font-family="monospace">Elbasan</text>
+          </g>
+          <g class="city-dot" data-city="fier" onclick="showCity('fier')" onmouseenter="tipShow(event,'Fier')" onmouseleave="tipHide()">
+            <circle cx="150" cy="358" r="6" fill="#c0392b" stroke="rgba(192,57,43,0.7)" stroke-width="1.5"/>
+            <text x="158" y="362" font-size="9" fill="rgba(26,23,20,0.75)" font-family="monospace">Fier</text>
+          </g>
+
+          <!-- North indicator -->
+          <text x="200" y="24" text-anchor="middle" font-family="monospace" font-size="8.5" fill="rgba(224,90,58,0.45)" letter-spacing="3">N ↑</text>
+
+          <!-- Legend -->
+          <rect x="10" y="514" width="172" height="68" fill="rgba(247,245,242,0.92)" stroke="rgba(224,90,58,0.2)" stroke-width="1" rx="3"/>
+          <circle cx="27" cy="530" r="5" fill="#e05a3a" stroke="rgba(224,90,58,0.6)" stroke-width="1"/>
+          <text x="37" y="534" font-family="monospace" font-size="8" fill="rgba(26,23,20,0.60)">Gegërisht (Veri)</text>
+          <circle cx="27" cy="552" r="5" fill="#c0392b" stroke="rgba(192,57,43,0.7)" stroke-width="1"/>
+          <text x="37" y="556" font-family="monospace" font-size="8" fill="rgba(26,23,20,0.60)">Toskërisht (Jug)</text>
+          <circle cx="27" cy="573" r="6" fill="#e05a3a" stroke="rgba(224,90,58,1)" stroke-width="2"/>
+          <text x="37" y="577" font-family="monospace" font-size="8" fill="rgba(26,23,20,0.60)">Kryeqyteti</text>
+        </svg>
+      </div>
+
+      <!-- Dialect Panel -->
+      <div class="dialect-panel">
+        <div class="panel-head">
+          <div class="panel-dot" id="panelDot"></div>
+          <span>Informacion Dialekti</span>
+        </div>
+        <div class="panel-body">
+          <div class="dialect-placeholder" id="dialPlaceholder">
+            <div style="font-size:2.5rem;margin-bottom:1rem;opacity:.3">🗺️</div>
+            Kliko mbi një qytet në hartë për të parë informacionin dialektal.
+          </div>
+          <div id="dialContent" style="display:none">
+            <div class="dial-city" id="dCity"></div>
+            <div class="dial-type" id="dType"></div>
+            <div id="dInfo" class="dial-info"></div>
+            <div class="dial-words" id="dWords"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIALECTS -->
+<section class="section section-alt" id="dialektet">
+  <div class="container">
+    <div class="section-tag reveal">Dy Bota Gjuhësore</div>
+    <h2 class="section-heading reveal">Gegërishtja &<br>Toskërishtja</h2>
+
+    <div class="dialects-grid reveal">
+      <div class="dialect-card">
+        <span class="dc-tag dc-geg">Gegërisht — Veri</span>
+        <h3>Gegërishtja</h3>
+        <p>Gegërishtja flitet <strong>në veri të lumit Shkumbin</strong> dhe ka karakteristikë fonetike kryesore: zanore hundore (ã, ẽ) dhe sistemi i ndryshëm i formave foljore. Qytetet kryesore gegërishte janë Shkodra, Tirana, Durrësi, Kukësi dhe Lezhja.</p>
+        <p style="margin-top:1rem">Gegërishtja është ndarë historikisht në dy nëngrupet kryesore: gegërishtja verilindore (Shkodra, Kukësi) dhe gegërishtja jugore (Tirana, Durrësi). Gjithashtu, një nëngrup i veçantë njihet si gegërishtja e Elbasanit me tipare kalimtare.</p>
+        <div class="dc-bg">G</div>
+      </div>
+      <div class="dialect-card">
+        <span class="dc-tag dc-tosk">Toskërisht — Jug</span>
+        <h3>Toskërishtja</h3>
+        <p>Toskërishtja flitet <strong>në jug të lumit Shkumbin</strong> dhe karakterizohet nga rhotacizmi — fenomeni fonetik ku "n" ndërzanore kthehet në "r" (p.sh. <em>verë</em> &lt; <em>venë</em>). Është baza kryesore e shqipes standarde.</p>
+        <p style="margin-top:1rem">Shqipja standarde letrare, e kodifikuar në Kongresin e Drejtshkrimit (1972), u bazua kryesisht në toskërishten jugore. Varietete toskërishte gjenden edhe në Greqi (arbëreshët e Greqisë) dhe Itali (arbëreshë).</p>
+        <div class="dc-bg">T</div>
+      </div>
+    </div>
+
+    <!-- Comparison Table -->
+    <h3 class="reveal" style="font-family:'Syne',sans-serif;font-weight:800;font-size:1.6rem;color:#1a1714;margin-top:4rem">Krahasim Fjalori: Standard / Gegërisht / Toskërisht</h3>
+    <div class="table-wrap reveal">
+      <table>
+        <thead>
+          <tr>
+            <th>Shqip Standard</th>
+            <th>Gegërisht</th>
+            <th>Toskërisht</th>
+            <th>Kuptimi</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="td-std">verë</td><td class="td-geg">venë / vera</td><td class="td-tosk">verë</td><td class="td-note">verë (stinë) / verë (pije)</td></tr>
+          <tr><td class="td-std">nënë</td><td class="td-geg">nana</td><td class="td-tosk">nëna</td><td class="td-note">nënë / mëmë</td></tr>
+          <tr><td class="td-std">unë</td><td class="td-geg">unë / un'</td><td class="td-tosk">unë</td><td class="td-note">vetëveta I njëjës</td></tr>
+          <tr><td class="td-std">do të bëj</td><td class="td-geg">kon me bo / kam me ba</td><td class="td-tosk">do të bëj</td><td class="td-note">e ardhmja</td></tr>
+          <tr><td class="td-std">dimër</td><td class="td-geg">dimën / dimni</td><td class="td-tosk">dimër</td><td class="td-note">stina e dimrit</td></tr>
+          <tr><td class="td-std">mirëmëngjesi</td><td class="td-geg">mirëmëngjes</td><td class="td-tosk">mirëmëngjes</td><td class="td-note">përshëndetje mëngjesi</td></tr>
+          <tr><td class="td-std">asgjë</td><td class="td-geg">kurgjo / kurrgjë</td><td class="td-tosk">asgjë</td><td class="td-note">zero, hiç</td></tr>
+          <tr><td class="td-std">çfarë</td><td class="td-geg">ç'ka / qysh / si</td><td class="td-tosk">çfarë / çkë</td><td class="td-note">pyetje për gjë</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES (Tipare Gjuhësore) -->
+<section class="section" id="tipare">
+  <div class="container">
+    <div class="section-tag reveal">Struktura Gjuhësore</div>
+    <h2 class="section-heading reveal">Tiparet Kryesore<br>të Shqipes</h2>
+
+    <div class="features-grid reveal">
+      <div class="feat">
+        <span class="feat-icon">🔡</span>
+        <div class="feat-num">01</div>
+        <h3>Alfabeti Latin me 36 Shkronja</h3>
+        <p>Shqipja shkruhet me alfabet latin me 36 shkronja, të miratuar në Kongresin e Manastirit 1908. Alfabeti ka shkronja digramatike si <em>dh, gj, ll, nj, rr, sh, th, xh, zh</em> — kombinime shkronjash që shprehin tinguj të veçantë.</p>
+      </div>
+      <div class="feat">
+        <span class="feat-icon">🏛️</span>
+        <div class="feat-num">02</div>
+        <h3>Gjuhë Indo-Evropiane e Veçantë</h3>
+        <p>Shqipja është e vetmja përfaqësuese e gjallë e degës së saj indo-evropiane. Nuk i përket asnjë grupi gjuhësh si gjermanike, sllave, ose romane — është dega e saj e pavarur, ashtu si greqishtja dhe armenasja.</p>
+      </div>
+      <div class="feat">
+        <span class="feat-icon">🔊</span>
+        <div class="feat-num">03</div>
+        <h3>Rhotacizmi Toskërisht</h3>
+        <p>Fenomeni fonetik i rhotacizmit në toskërishte nënkupton kalimin e zanores "n" ndërzanore në "r": p.sh. <em>venë → verë</em>. Kjo dukuri nuk ekziston në gegërishte dhe është shenjuese kryesore e dy dialekteve.</p>
+      </div>
+      <div class="feat">
+        <span class="feat-icon">👃</span>
+        <div class="feat-num">04</div>
+        <h3>Zanore Hundore (Gegërisht)</h3>
+        <p>Gegërishtja ka zanore hundore (nazale) — tinguj si ã, ẽ — që nuk gjenden në toskërishte ose shqipen standarde. Kjo veçori fonologjike i jep gegërishtes karakter të veçantë melodie dhe shqiptimi.</p>
+      </div>
+      <div class="feat">
+        <span class="feat-icon">📐</span>
+        <div class="feat-num">05</div>
+        <h3>Gjini Gramatikore & Lakimi</h3>
+        <p>Shqipja ka dy gjini gramatikore (mashkullore dhe femërore) dhe sistem lakim me pesë rasa: emërore, gjinore, dhanore, kallëzore dhe rrjedhore. Nyjat i shton emrit pas (nyja postpozitive): <em>bir → biri</em>.</p>
+      </div>
+      <div class="feat">
+        <span class="feat-icon">📚</span>
+        <div class="feat-num">06</div>
+        <h3>Letërsia e Pasur</h3>
+        <p>Letërsia shqipe ka tradita të hershme. Naim Frashëri (1846–1900) konsiderohet poeti kombëtar. Ismail Kadare (1936–2024) fitoi çmime ndërkombëtare dhe u nominua disa herë për Nobelin e Letërsisë.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section class="section section-alt" id="quiz">
+  <div class="container">
+    <div class="section-tag reveal">Testo Veten</div>
+    <h2 class="section-heading reveal">Quiz: Sa E Njeh<br>Shqipen?</h2>
+
+    <div class="quiz-wrap">
+      <div class="quiz-bar"><div class="quiz-bar-fill" id="qBarFill"></div></div>
+      <div class="quiz-meta">
+        <span id="qCounter">1 / 7</span>
+        <span>Gjuha Shqipe</span>
+      </div>
+
+      <div id="quizBody">
+        <div class="quiz-q-box">
+          <div class="quiz-q-text" id="qText"></div>
+        </div>
+        <div class="quiz-opts" id="qOpts"></div>
+        <div class="quiz-fb" id="qFb"></div>
+        <div class="quiz-footer">
+          <button class="btn-next" id="btnNext" onclick="nextQ()">Pyetja Tjetër →</button>
+        </div>
+      </div>
+
+      <div class="quiz-result" id="quizResult">
+        <div class="res-score" id="resScore"></div>
+        <div class="res-stars" id="resStars"></div>
+        <div class="res-msg" id="resMsg"></div>
+        <button class="btn-primary" style="margin-top:2rem;border:none;cursor:pointer" onclick="startQuiz()">Provo Sërish</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PLEDGE -->
+<section id="betohu" class="pledge-section">
+  <div class="container-sm">
+    <div class="section-tag" style="justify-content:center">Ruaj Gjuhën</div>
+    <h2 class="section-heading">Betohu për Shqipen</h2>
+    <p style="color:var(--text2);font-style:italic;max-width:480px;margin:1rem auto 0">Shkruaj emrin tënd dhe bëhu pjesë e komunitetit që mbron e promovon gjuhën shqipe.</p>
+    <div class="pledge-row">
+      <input class="pledge-inp" id="pledgeInp" type="text" placeholder="Emri juaj..."/>
+      <button class="pledge-sbm" onclick="addPledge()">Betohem</button>
+    </div>
+    <div class="pledge-count" id="pledgeCount"></div>
+    <div class="pledge-tags" id="pledgeTags"></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">🦅 GjuhaShqipe</div>
+  <div class="footer-sub">Trashëgimia Gjuhësore e Shqipërisë · Botim Edukativ</div>
+  <ul class="footer-links">
+    <li><a href="#histori">Historia</a></li>
+    <li><a href="#harta">Harta</a></li>
+    <li><a href="#dialektet">Dialektet</a></li>
+    <li><a href="#quiz">Quiz</a></li>
+  </ul>
+  <p style="font-family:'Space Mono',monospace;font-size:.55rem;color:var(--text3);margin-top:2rem;letter-spacing:.1em">
+    Informacioni është bazuar në burime gjuhësore akademike shqiptare.
+  </p>
+</footer>
+
+<script>
+/* ── LOADER ── */
+window.addEventListener('load', () => {
+  setTimeout(() => document.getElementById('loader').classList.add('gone'), 1800);
+});
+
+/* ── NAV SCROLL ── */
+window.addEventListener('scroll', () => {
+  document.getElementById('mainNav').style.borderBottomColor =
+    window.scrollY > 40 ? 'rgba(224,90,58,.2)' : 'rgba(224,90,58,.12)';
+});
+
+/* ── COUNTER ANIMATION ── */
+function animCount(el) {
+  const target = parseFloat(el.dataset.to);
+  const sfx = el.dataset.sfx || '';
+  const dur = 1600;
+  const start = performance.now();
+  const isFloat = target % 1 !== 0;
+  function step(now) {
+    const p = Math.min((now - start) / dur, 1);
+    const ease = 1 - Math.pow(1 - p, 3);
+    const v = target * ease;
+    el.textContent = (isFloat ? v.toFixed(1) : Math.round(v)) + sfx;
+    if (p < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
+/* ── SCROLL REVEAL ── */
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('in');
+      if (e.target.dataset.to !== undefined) animCount(e.target);
+      io.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+document.querySelectorAll('.stat-num').forEach(el => io.observe(el));
+
+/* ── MAP TOOLTIP ── */
+function tipShow(e, name) {
+  const tip = document.getElementById('mapTip');
+  const rect = document.getElementById('mapContainer').getBoundingClientRect();
+  tip.textContent = name;
+  tip.style.display = 'block';
+  tip.style.left = (e.clientX - rect.left + 12) + 'px';
+  tip.style.top = (e.clientY - rect.top - 8) + 'px';
+}
+function tipHide() { document.getElementById('mapTip').style.display = 'none'; }
+
+/* ── CITY DATA ── */
+const cities = {
+  shkoder: {
+    name: 'Shkodër', type: 'GEGËRISHTJA VERIORE',
+    color: '#e05a3a',
+    desc: 'Shkodra është qyteti kryesor i gegërishtes veriore dhe qendra historike e kulturës gege. Dialekti shkodran karakterizohet nga zanore hundore të forta dhe ritëm karakteristik. Shkodra ka pasur rolin e "Firences shqiptare" gjatë shekujve.',
+    facts: ['Gegërishtja veriore klasike', 'Qendër historike e Rilindjes Kombëtare', 'Zanore hundore të dukshme'],
+    words: [{d:'ç\'bën more?', s:'çfarë bën? / si je?'}, {d:'mre çuni', s:'djali (thirrje)'}, {d:'taman ashtu', s:'pikërisht kështu'}]
+  },
+  tirane: {
+    name: 'Tiranë', type: 'GEGËRISHTJA QENDRORE (KRYEQYTET)',
+    color: '#e05a3a',
+    desc: 'Tirana, kryeqyteti i Shqipërisë që nga viti 1920, flet gegërishte qendrore. Si kryeqytet, Tirana ka ndikuar shumë mbi shqipen standarde. Dialekti tiranis është relativisht i butë dhe ka absorbuar elementë të shumtë nga toskërishtja dhe gjuhët e huaja.',
+    facts: ['Kryeqytet që nga viti 1920', 'Gegërishte qendrore e moderuar', 'Ndikim i fortë mbi shqipen standarde'],
+    words: [{d:'çuna', s:'djemtë (gegërisht)'}, {d:'o moj e mir\'', s:'shprehje admirimi femëror'}, {d:'ça punë?', s:'çfarë ndodh?'}]
+  },
+  durres: {
+    name: 'Durrës', type: 'GEGËRISHTJA BREGDETARE',
+    color: '#e05a3a',
+    desc: 'Durrësi, qyteti i dytë më i madh i Shqipërisë dhe porti kryesor, flet gegërishte bregdetare me influenca venedikase dhe osmane. Durrësi i lashtë (Epidamnos/Dyrrachium) ishte qytet grek, pastaj romak, dhe gjuha e tij ka pasur kontakte shumë-gjuhësore.',
+    facts: ['Porti kryesor shqiptar', 'Gegërishte me influencë detare', 'Qytet antik me histori 3000 vjeçare'],
+    words: [{d:'vëlla mirë?', s:'si je, vëlla?'}, {d:'hajde mos bezdis', s:'mos u bëj i bezdisshëm'}, {d:'i mir\'', s:'shumë mirë'}]
+  },
+  kukes: {
+    name: 'Kukës', type: 'GEGËRISHTJA VERILINDORE',
+    color: '#e05a3a',
+    desc: 'Kukësi flet gegërishte verilindore, e ngjashme me dialektet e Kosovës. Zona ka ndikim të dukshëm të gegërishtes kosovare dhe ka ruajtur forma arkaike gjuhësore. Kukësi i ri u ndërtua pas ndërtimit të liqenit artificial (1978).',
+    facts: ['Gegërishte verilindore', 'Lidhje e ngushtë me dialektet kosovare', 'Forma arkaike gjuhësore të ruajtura'],
+    words: [{d:'e ke pasë?', s:'e ke pasur?'}, {d:'ç\'ka', s:'çfarë ka / si është'}, {d:'kshtu', s:'kështu (formë e shkurtër)'}]
+  },
+  lezhe: {
+    name: 'Lezhë', type: 'GEGËRISHTJA VERIPERËNDIMORE',
+    color: '#e05a3a',
+    desc: 'Lezhja, qyteti ku u vdiq Gjergj Kastrioti Skënderbeu (1468), flet gegërishte veriperëndimore. Dialekti lezhan është ndërmjetës mes gegërishtes shkodrane dhe tiranase. Zona ka traditë të lashtë historike dhe kulturore.',
+    facts: ['Vend i vdekjes së Skënderbeut (1468)', 'Gegërishte ndërmjetëse veriore', 'Traditë historike e lashtë'],
+    words: [{d:'ku jeni?', s:'ku jeni? (shumës respektues)'}, {d:'a e di?', s:'a e di? (pyetje)'}, {d:'bukur moj', s:'shumë mirë / bukur'}]
+  },
+  gjirokaster: {
+    name: 'Gjirokastër', type: 'TOSKËRISHTJA JUGORE',
+    color: '#991b1b',
+    desc: 'Gjirokastër, "qyteti i gurit" dhe qytet UNESCO, flet toskërishte jugore të pastër. Rhotacizmi është shumë i dukshëm: "venë" bëhet "verë". Ishte vendlindja e Ismail Kadaresë (1936-2024) dhe e Enver Hoxhës. Ky dialekt ka ndikuar shumë mbi shqipen standarde.',
+    facts: ['Qytet UNESCO i Trashëgimisë Botërore', 'Vendlindja e Ismail Kadaresë', 'Rhotacizmi shumë i dukshëm'],
+    words: [{d:'si e ke?', s:'si je? (toskërisht standard)'}, {d:'verë', s:'verë (< venë — rhotacizëm)'}, {d:'fjalë e urtë', s:'thënie popullore'}]
+  },
+  vlore: {
+    name: 'Vlorë', type: 'TOSKËRISHTJA BREGDETARE JUGORE',
+    color: '#991b1b',
+    desc: 'Vlora, ku u shpall Pavarësia e Shqipërisë (28 Nëntor 1912), flet toskërishte bregdetare jugore. Dialekti vlonjat ka ngjyra detare dhe bregdetare. Ismail Qemali shpalli pavarësinë nga Vlora, duke e bërë simbolikisht të rëndësishme për identitetin kombëtar.',
+    facts: ['Qyteti i Pavarësisë (28 Nëntor 1912)', 'Toskërishte bregdetare me ngjyra detare', 'Lagjja Kanina me histori antike'],
+    words: [{d:'mirë se erdhe', s:'mirë se erdhe (toskërisht standard)'}, {d:'çkë bën?', s:'çfarë bën?'}, {d:'e keqe', s:'keq (mbiemër)'}]
+  },
+  korce: {
+    name: 'Korçë', type: 'TOSKËRISHTJA LINDORE',
+    color: '#991b1b',
+    desc: 'Korça, "Parisi i vogël shqiptar", flet toskërishte lindore me nivel të lartë kulturor. Dialekti korçar është i njohur për elegancën dhe saktësinë e tij. Korça kishte shkollën e parë laike shqipe (7 Mars 1887) dhe ka qenë historikisht qendër arsimore.',
+    facts: ['Shkolla e parë laike shqipe (1887)', '"Parisi i vogël shqiptar"', 'Toskërishte lindore me elegancë të veçantë'],
+    words: [{d:'ç\'ke more?', s:'çfarë ke? si je?'}, {d:'mirë bëre', s:'bëre mirë / bravo'}, {d:'hall i madh', s:'problem i rëndë'}]
+  },
+  berat: {
+    name: 'Berat', type: 'TOSKËRISHTJA QENDRORE',
+    color: '#991b1b',
+    desc: 'Berati, "qyteti i njëmijë dritareve" dhe qytet UNESCO, flet toskërishte qendrore. Pozicioni gjeografik i Beratit e bën dialektin urë mes gegërishtes dhe toskërishtes. Ka ruajtur forma arkaike dhe shprehje idiomatike të veçanta.',
+    facts: ['Qytet UNESCO i Trashëgimisë Botërore', 'Urë gjuhësore mes dy dialekteve kryesore', 'Ruajtje e formave arkaike'],
+    words: [{d:'të lutem', s:'të lutem (formal)'}, {d:'i bukur si drita', s:'shumë i bukur'}, {d:'hajde eja', s:'eja këtu'}]
+  },
+  elbasan: {
+    name: 'Elbasan', type: 'DIALEKT KUFITAR (GEG-TOSK)',
+    color: '#991b1b',
+    desc: 'Elbasani qëndron pranë kufirit dialektal të lumit Shkumbin. Dialekti elbasanas ka tipare kalimtare mes gegërishtes dhe toskërishtes — një "dialekt hibrid" i veçantë. Elbasani ka qenë qendër e Bejtexhinjve (poetëve me tekste orientale) në shekullin XVIII-XIX.',
+    facts: ['Dialekt kufitar unik geg-tosk', 'Qendër historike e Bejtexhinjve', 'Tipare fonetike hibride të veçanta'],
+    words: [{d:'puna mirë?', s:'si shkon puna?'}, {d:'ik mos bezdis', s:'ik, mos më sill mundim'}, {d:'hajde eja', s:'eja (shprehje e dyfishuar)'}]
+  },
+  fier: {
+    name: 'Fier', type: 'TOSKËRISHTJA JUGORE-QENDRORE',
+    color: '#991b1b',
+    desc: 'Fieri flet toskërishte jugore-qendrore me ngjyra të qarta bregdetare. Zona e Fierit ka tradita të lashta — qyteti antik Apolonia (koloni greke e shekullit VII p.e.s.) ndodhet pikërisht pranë. Ekspresiviteti gjuhësor i fierakëve është karakteristik.',
+    facts: ['Pranë qytetit antik Apolonia (shek. VII p.e.s.)', 'Toskërishte e qartë jugore-qendrore', 'Ekspresivitet dhe ngjyra lokale të forta'],
+    words: [{d:'o zot!', s:'o zot! (thirrje habbie ose habje)'}, {d:'ca punë?', s:'çfarë ndodh? çfarë ka?'}, {d:'i madh burrë', s:'njeri i rëndësishëm'}]
+  }
+};
+
+function showCity(key) {
+  const d = cities[key]; if (!d) return;
+  document.getElementById('dialPlaceholder').style.display = 'none';
+  const c = document.getElementById('dialContent');
+  c.style.display = 'block';
+  c.style.opacity = '0'; c.style.transform = 'translateY(8px)';
+  c.style.transition = 'opacity .35s, transform .35s';
+
+  document.getElementById('panelDot').style.background = d.color;
+  document.getElementById('dCity').textContent = d.name;
+  document.getElementById('dType').textContent = d.type;
+
+  document.getElementById('dInfo').innerHTML =
+    `<p>${d.desc}</p><ul class="dial-facts">${d.facts.map(f=>`<li>${f}</li>`).join('')}</ul>`;
+
+  document.getElementById('dWords').innerHTML =
+    `<div class="dw-title">Shprehje Lokale</div>` +
+    d.words.map(w=>`<div class="word-row"><span class="wd-d">${w.d}</span><span class="wd-arr">→</span><span class="wd-s">${w.s}</span></div>`).join('');
+
+  setTimeout(()=>{ c.style.opacity='1'; c.style.transform='none'; }, 30);
+
+  document.querySelectorAll('.city-dot circle').forEach(el=>{ el.style.filter=''; el.style.strokeWidth='1.5'; });
+  const act = document.querySelector(`[data-city="${key}"] circle`);
+  if (act) { act.style.filter='drop-shadow(0 0 6px rgba(224,90,58,.8))'; act.style.strokeWidth='2.5'; }
+}
+
+/* ── QUIZ ── */
+const qs = [
+  { q: 'Cili lum ndan gjeografikisht gegërishten nga toskërishtja?',
+    opts: ['Drini', 'Shkumbini', 'Semani', 'Vjosa'], ans: 1,
+    fb: 'Lumi Shkumbin ndan Shqipërinë gjuhësisht: gegërishtja flihet në veri, toskërishtja në jug.' },
+  { q: 'Cili është fenomeni fonetik kryesor i toskërishtes?',
+    opts: ['Zanore hundore', 'Rhotacizmi (n→r)', 'Bashkëtingëllore dyfishe', 'Zanore të gjata'],
+    ans: 1, fb: 'Rhotacizmi: zanorja "n" ndërzanore bëhet "r" — p.sh. venë → verë. Kjo është tipare dalluese e toskërishtes.' },
+  { q: 'Cili qytet quhet "Parisi i vogël shqiptar"?',
+    opts: ['Shkodra', 'Tirana', 'Korça', 'Vlora'], ans: 2,
+    fb: 'Korça ka qenë historikisht qendër arsimore dhe kulturore. Kishte shkollën e parë laike shqipe (1887).' },
+  { q: 'Sa shkronja ka alfabeti shqip i miratuar në Kongresin e Manastirit (1908)?',
+    opts: ['26', '33', '36', '29'], ans: 2,
+    fb: 'Alfabeti shqip ka 36 shkronja, duke përfshirë edhe digramet si dh, gj, ll, nj, rr, sh, th, xh, zh.' },
+  { q: 'Shqipja standarde letrare u kodifikua në vitin:',
+    opts: ['1944', '1956', '1972', '1990'], ans: 2,
+    fb: 'Kongresi i Drejtshkrimit u mbajt në Tiranë në 1972 dhe vendosi standardin letrar bazuar kryesisht mbi toskërishten.' },
+  { q: 'Cili është dokumenti i parë i njohur i shkruar në gjuhën shqipe?',
+    opts: ['Meshari i Buzukut', 'Formula e Pagëzimit', 'Kanuni i Lekë Dukagjinit', 'Fjalori i Bogdanit'],
+    ans: 1, fb: 'Formula e Pagëzimit (1462) e Pal Engjëllit është teksti i parë i njohur në shqip. Meshari i Buzukut (1555) është libri i parë i plotë.' },
+  { q: 'Ismail Kadare, shkrimtari i madh shqiptar i nominuar për Nobel, lindi në:',
+    opts: ['Tiranë', 'Shkodër', 'Gjirokastër', 'Korçë'], ans: 2,
+    fb: 'Ismail Kadare (1936–2024) lindi në Gjirokastër. Vepra e tij e parë e madhe "Gjenerali i ushtrisë së vdekur" (1963) e bëri të njohur botërisht.' }
+];
+
+let cur = 0, score = 0, ans = false;
+const ltrs = ['A','B','C','D'];
+
+function startQuiz() {
+  cur = 0; score = 0; ans = false;
+  document.getElementById('quizBody').style.display = 'block';
+  document.getElementById('quizResult').style.display = 'none';
+  renderQ();
+}
+function renderQ() {
+  const q = qs[cur];
+  document.getElementById('qCounter').textContent = `${cur+1} / ${qs.length}`;
+  document.getElementById('qBarFill').style.right = (100 - (cur/qs.length*100)) + '%';
+  document.getElementById('qText').textContent = q.q;
+  document.getElementById('qFb').style.display = 'none';
+  document.getElementById('btnNext').classList.remove('show');
+  ans = false;
+  const opts = document.getElementById('qOpts');
+  opts.innerHTML = '';
+  q.opts.forEach((o,i)=>{
+    const b = document.createElement('button');
+    b.className = 'q-opt';
+    b.innerHTML = `<span class="opt-ltr">${ltrs[i]}</span><span>${o}</span>`;
+    b.onclick = () => pickAns(i);
+    opts.appendChild(b);
+  });
+}
+function pickAns(i) {
+  if (ans) return; ans = true;
+  const q = qs[cur];
+  const btns = document.querySelectorAll('.q-opt');
+  btns.forEach(b=>b.disabled=true);
+  btns[i].classList.add(i===q.ans?'correct':'wrong');
+  if (i!==q.ans) btns[q.ans].classList.add('correct');
+  if (i===q.ans) score++;
+  const fb = document.getElementById('qFb');
+  fb.textContent = q.fb; fb.style.display='block';
+  document.getElementById('btnNext').classList.add('show');
+}
+function nextQ() {
+  cur++;
+  if (cur >= qs.length) {
+    document.getElementById('quizBody').style.display='none';
+    document.getElementById('quizResult').style.display='block';
+    document.getElementById('qBarFill').style.right='0%';
+    document.getElementById('resScore').textContent = `${score}/${qs.length}`;
+    const stars = score<=2?'★☆☆☆':score<=4?'★★☆☆':score<=5?'★★★☆':'★★★★';
+    document.getElementById('resStars').textContent = stars;
+    const msgs = [
+      'Vazhdo të mësosh — gjuha ka shumë thellësi!',
+      'Mirë! Por gjuha shqipe ka edhe më shumë për të dhënë.',
+      'Shumë mirë! Ti e njeh mirë shqipen.',
+      'Shkëlqyeshëm! Je ambasador i vërtetë i gjuhës shqipe! 🦅'
+    ];
+    document.getElementById('resMsg').textContent = msgs[score<=2?0:score<=4?1:score<=5?2:3];
+  } else { renderQ(); }
+}
+
+/* ── PLEDGE ── */
+const pledges = ['Arta M.','Gentian K.','Mirela B.','Ergys H.','Valentina P.','Blendi R.'];
+let pCount = pledges.length;
+
+function renderPledges() {
+  document.getElementById('pledgeCount').innerHTML = `<strong>${pCount}</strong> persona u betuan për gjuhën shqipe`;
+  document.getElementById('pledgeTags').innerHTML = pledges.map((p,i)=>
+    `<span class="pledge-tag${i===0?' pledge-new':''}">${p}</span>`
+  ).join('');
+}
+function addPledge() {
+  const inp = document.getElementById('pledgeInp');
+  const name = inp.value.trim(); if (!name) { inp.focus(); return; }
+  pledges.unshift(name); pCount++;
+  inp.value = ''; renderPledges();
+}
+document.getElementById('pledgeInp').addEventListener('keypress', e=>{ if(e.key==='Enter') addPledge(); });
+
+/* ── KEYBOARD QUIZ ── */
+document.addEventListener('keydown', e=>{
+  if (document.getElementById('quizBody').style.display!=='none') {
+    const map={'1':0,'2':1,'3':2,'4':3,'a':0,'b':1,'c':2,'d':3};
+    if (e.key in map) pickAns(map[e.key]);
+    if ((e.key==='Enter'||e.key===' ') && ans) nextQ();
+  }
+});
+
+/* ── INIT ── */
+startQuiz();
+renderPledges();
+
+/* ── LOADER DISMISS ── */
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    const loader = document.getElementById('loader');
+    if (loader) loader.classList.add('gone');
+  }, 1900);
+});
+
+/* ── SCROLL REVEAL ── */
+(function initReveal() {
+  const els = document.querySelectorAll('.reveal');
+  if (!els.length) return;
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  els.forEach(el => obs.observe(el));
+})();
+
+/* ── COUNTER ANIMATION ── */
+(function initCounters() {
+  const nums = document.querySelectorAll('.stat-num[data-to]');
+  if (!nums.length) return;
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      obs.unobserve(e.target);
+      const el = e.target;
+      const target = parseFloat(el.dataset.to);
+      const sfx = el.dataset.sfx || '';
+      const isDecimal = String(el.dataset.to).includes('.');
+      const duration = 1400;
+      const start = performance.now();
+      function tick(now) {
+        const p = Math.min((now - start) / duration, 1);
+        const ease = 1 - Math.pow(1 - p, 3);
+        const val = target * ease;
+        el.textContent = (isDecimal ? val.toFixed(1) : Math.round(val)) + sfx;
+        if (p < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    });
+  }, { threshold: 0.4 });
+  nums.forEach(n => obs.observe(n));
+})();
+
+/* ── NAV SCROLL SHADOW ── */
+(function initNav() {
+  const nav = document.getElementById('mainNav');
+  if (!nav) return;
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 40) {
+      nav.style.boxShadow = '0 4px 24px rgba(60,50,40,.12)';
+    } else {
+      nav.style.boxShadow = '';
+    }
+  }, { passive: true });
+})();
+
+/* ── MAP TOOLTIP ── */
+(function initMapTooltip() {
+  const frame = document.querySelector('.map-frame');
+  const tip = document.querySelector('.map-tooltip');
+  if (!frame || !tip) return;
+  const dots = document.querySelectorAll('.city-dot');
+  dots.forEach(dot => {
+    dot.addEventListener('mouseenter', (e) => {
+      const key = dot.dataset.city;
+      const city = cities[key];
+      if (!city) return;
+      tip.textContent = city.name + ' — ' + city.type;
+      tip.style.display = 'block';
+    });
+    dot.addEventListener('mousemove', (e) => {
+      const rect = frame.getBoundingClientRect();
+      const x = e.clientX - rect.left + 12;
+      const y = e.clientY - rect.top + 12;
+      tip.style.left = x + 'px';
+      tip.style.top = y + 'px';
+    });
+    dot.addEventListener('mouseleave', () => {
+      tip.style.display = 'none';
+    });
+  });
+})();
+
+/* ── ACTIVE NAV LINK HIGHLIGHT ── */
+(function initActiveNav() {
+  const sections = document.querySelectorAll('section[id], div[id]');
+  const links = document.querySelectorAll('.nav-links a');
+  if (!links.length) return;
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        links.forEach(a => a.style.color = '');
+        const active = document.querySelector(`.nav-links a[href="#${e.target.id}"]`);
+        if (active) active.style.color = 'var(--accent2)';
+      }
+    });
+  }, { rootMargin: '-40% 0px -50% 0px' });
+  sections.forEach(s => s.id && obs.observe(s));
+})();
+</script>
+</body>
+</html>
